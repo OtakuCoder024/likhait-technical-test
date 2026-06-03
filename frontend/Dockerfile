@@ -1,12 +1,13 @@
-FROM node:18-alpine
+FROM node:18-slim
 
 WORKDIR /app
 
 # Copy package files
 COPY package*.json ./
 
-# Install dependencies
-RUN npm install
+# Install dependencies (explicit rollup native binding — npm optional-deps bug on Linux)
+RUN npm install \
+ && npm install @rollup/rollup-linux-x64-gnu --no-save
 
 # Copy the rest of the application
 COPY . .
