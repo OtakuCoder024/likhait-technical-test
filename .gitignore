@@ -55,6 +55,9 @@ Thumbs.db
 docker-compose.override.yml
 DOCKER-SETUP-NOTES.md
 
+# Personal assessment notes (local only)
+BUG-001-NOTES.md
+
 # Logs
 *.log
 npm-debug.log*
